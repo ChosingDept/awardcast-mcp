@@ -11,9 +11,9 @@ It lets an agent query the federal contracting record directly instead of scrapi
 solicitations from SAM.gov, buying profiles for federal agencies, award history for
 contractors, contracts heading to recompete, and historical closing-price ranges.
 
-> This repository is **documentation only**. The server is hosted; there is nothing to install
-> and no source here. It exists so the endpoint has a canonical page, and so the notes at the
-> bottom are findable by the next person building one of these.
+> The server is hosted; there is no source here. This repository exists so the endpoint has a
+> canonical page, so the notes at the bottom are findable by the next person building one of
+> these, and to hold the one-file bridge below for clients that only speak stdio.
 
 | | |
 |---|---|
@@ -30,6 +30,17 @@ contractors, contracts heading to recompete, and historical closing-price ranges
 **ChatGPT** — Settings → Apps → Advanced → Developer mode, then add the URL above.
 
 **Anything else** — point your MCP client at the URL. It is a plain Streamable HTTP endpoint.
+
+**A client that only speaks stdio** — the `Dockerfile` here is a bridge, not a second copy of
+the server. It forwards stdio to the same public endpoint:
+
+```bash
+docker build -t awardcast-mcp .
+docker run -i --rm awardcast-mcp
+```
+
+Nothing is stored in the image and there is no key to pass. Point `MCP_URL` elsewhere if you
+are testing against another host.
 
 **A terminal**, to see it work before wiring anything up:
 
